@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>هنذاكر مع حوده السميعى - تانية ثانوي عام</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #38bdf8;
+      --accent-text: #062233;
+      --ok: #16a34a;
+      --ok-bg: rgba(22, 163, 74, 0.14);
+      --bad: #dc2626;
+      --bad-bg: rgba(220, 38, 38, 0.14);
+      --easy: #0284c7;
+      --mid: #0d9488;
+      --hard: #d97706;
+      --top: #e11d48;
+    }
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #151e32;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #293548;
+      --accent: #38bdf8;
+      --accent-text: #062233;
+      --ok: #4ade80;
+      --ok-bg: rgba(74, 222, 128, 0.14);
+      --bad: #f87171;
+      --bad-bg: rgba(248, 113, 113, 0.14);
+      --easy: #38bdf8;
+      --mid: #2dd4bf;
+      --hard: #fbbf24;
+      --top: #fb7185;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 18px; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    h1 { margin: 0; font-size: 1.45rem; font-weight: 800; }
+    .subtitle { margin: 4px 0 0; color: var(--muted); font-size: 0.92rem; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .btn-danger {
+      background: var(--bad-bg);
+      color: var(--bad);
+      border-color: rgba(248, 113, 113, 0.45);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 820px) {
+      .stats-grid { grid-template-columns: repeat(2, minmax(150px, 1fr)); }
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .stat-label { color: var(--muted); font-size: 0.85rem; }
+    .stat-val { font-size: 1.35rem; font-weight: 800; margin-top: 2px; }
+    .stat-ico {
+      width: 40px; height: 40px; border-radius: 12px;
+      display: grid; place-items: center;
+      background: var(--surface-2); font-size: 1.15rem;
+    }
+    .section-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 10px 0 12px;
+    }
+    .section-title { font-size: 1.15rem; font-weight: 800; margin: 0; }
+    .legend { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .pill.easy { color: var(--easy); border-color: var(--easy); }
+    .pill.mid { color: var(--mid); border-color: var(--mid); }
+    .pill.hard { color: var(--hard); border-color: var(--hard); }
+    .pill.top { color: var(--top); border-color: var(--top); }
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(300px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 760px) {
+      .subjects-grid { grid-template-columns: 1fr; }
+    }
+    .subj-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .subj-top { display: flex; gap: 12px; align-items: flex-start; }
+    .subj-ico {
+      width: 44px; height: 44px; border-radius: 13px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      display: grid; place-items: center; font-size: 1.2rem; flex-shrink: 0;
+    }
+    .subj-name { margin: 0; font-size: 1.1rem; font-weight: 800; }
+    .subj-desc { margin: 2px 0 0; color: var(--muted); font-size: 0.86rem; }
+    .subj-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .tiers {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .tier {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .tier span { display: block; color: var(--muted); font-size: 0.74rem; }
+    .start-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .quiz-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .celebrate-banner {
+      background: var(--ok-bg);
+      border: 1px solid var(--ok);
+      color: var(--ok);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .q-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .opts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+    }
+    .opt {
+      text-align: right;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .opt.ok { background: var(--ok-bg); border-color: var(--ok); }
+    .opt.bad { background: var(--bad-bg); border-color: var(--bad); }
+    .fb {
+      margin-top: 9px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+    .fb.ok { background: var(--ok-bg); color: var(--ok); }
+    .fb.bad { background: var(--bad-bg); color: var(--bad); }
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="wrap">
+    <header class="panel">
+      <div class="header-top">
+        <div>
+          <h1>هنذاكر مع حوده السميعى - تانية ثانوي عام</h1>
+          <p class="subtitle" id="headerSubtitle"></p>
+        </div>
+        <div class="actions">
+          <button class="btn" id="themeBtn" type="button">الوضع النهاري</button>
+          <button class="btn btn-danger" id="resetAllBtn" type="button">مسح كل التقدم</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="stats-grid" id="statsGrid"></section>
+
+    <div class="section-bar">
+      <h2 class="section-title">المواد الأساسية (المضافة للمجموع)</h2>
+      <div class="legend">
+        <span class="pill easy">1-5 خفيفة</span>
+        <span class="pill mid">6-10 متوسطة</span>
+        <span class="pill hard">11-15 قوية</span>
+        <span class="pill top">16-20 أوائل</span>
+      </div>
+    </div>
+    <main class="subjects-grid" id="coreGrid"></main>
+
+    <div class="section-bar">
+      <h2 class="section-title">المواد غير المضافة للمجموع</h2>
+    </div>
+    <section class="subjects-grid" id="nonCoreGrid"></section>
+
+    <section class="panel" id="quizPanel" style="display:none;"></section>
+  </div>
+
+  <script>
+    const SUBJECT_META = [
+      { id: 'arabic', name: 'اللغة العربية', group: 'core', icon: '📖', desc: 'قصة وإسلاماه • نحو • بلاغة • أدب (ترم أول)' },
+      { id: 'physics', name: 'الفيزياء', group: 'core', icon: '⚡', desc: 'الموجات • الضوء • الانعكاس والانكسار • التداخل والحيود' },
+      { id: 'chemistry', name: 'الكيمياء', group: 'core', icon: '🧪', desc: 'بنية الذرة • أعداد الكم • الجدول الدوري • التدرج في الخواص' },
+      { id: 'math', name: 'الرياضيات', group: 'core', icon: '📐', desc: 'النهايات • الدوال الحقيقية • الأسس واللوغاريتمات • حساب المثلثات' },
+      { id: 'history', name: 'التاريخ', group: 'core', icon: '🏛️', desc: 'شبه الجزيرة العربية • ظهور الإسلام • بناء الدولة • الخلفاء الراشدون' },
+      { id: 'english', name: 'اللغة الإنجليزية', group: 'core', icon: '🌐', desc: 'Necessity & Prohibition • Comparatives • Future Forms • Vocabulary' },
+      { id: 'religion', name: 'التربية الدينية', group: 'noncore', icon: '🕌', desc: 'العقيدة • القيم • السيرة • أحكام وتطبيقات' },
+      { id: 'national', name: 'التربية الوطنية', group: 'noncore', icon: '🇪🇬', desc: 'الدستور • المواطنة • الفصل بين السلطات • المشاركة' },
+      { id: 'second_lang', name: 'اللغة الأجنبية الثانية', group: 'noncore', icon: '🗣️', desc: 'قواعد أساسية • مفردات • مواقف يومية • فهم مقروء' }
+    ];
+
+    const BANK = {
+      arabic: [
+        { q: 'النداء «وإسلاماه» في القصة يعبّر أساساً عن:', o: ['وحدة واستنفار عام', 'تفرقة إقليمية', 'انسحاب مبكر'], a: 0 },
+        { q: 'التشبيه البليغ يختصر:', o: ['المشبه والمشبه به دون أداة أو وجه شبه', 'الأداة فقط', 'المشبه فقط'], a: 0 },
+        { q: 'الاستعارة المكنية تحذف المشبه به وتُبقي:', o: ['لازمة من لوازمه', 'الأداة', 'حرف الجر'], a: 0 },
+        { q: 'الجناس والتصريع من:', o: ['المحسنات اللفظية', 'المحسنات المعنوية', 'أساليب القصر'], a: 0 },
+        { q: 'الأسلوب الخبري يفيد أساساً:', o: ['التقرير', 'الاستفهام', 'النداء'], a: 0 },
+        { q: 'الطباق والمقابلة من:', o: ['المحسنات المعنوية', 'المحسنات اللفظية', 'علامات الترقيم'], a: 0 },
+        { q: 'المصدر الصريح يُصاغ من:', o: ['الثلاثي وغير الثلاثي وفق ضوابطه', 'الأسماء فقط', 'الحروف'], a: 0 },
+        { q: 'المصدر الميمي يبدأ بميم زائدة في:', o: ['غير المفاعلة', 'المفاعلة فقط', 'الأفعال الخمسة'], a: 0 },
+        { q: 'الكناية تعبير يُراد به لازم معناه مع:', o: ['جواز إرادة المعنى الأصلي', 'استحالة المعنى الأصلي', 'نفي الجملة'], a: 0 },
+        { q: 'الإطناب بالترادف أو التعليل يهدف إلى:', o: ['توضيح الفكرة وتأكيدها', 'إخفاء المعنى', 'حذف الخبر'], a: 0 },
+        { q: 'المصدر الصناعي ينتهي بياء مشددة وتاء بشرط:', o: ['ألا يُعرب نعتاً', 'أن يُعرب حالاً دائماً', 'أن يكون مجروراً'], a: 0 },
+        { q: 'اسم المرة واسم الهيئة لهما:', o: ['أوزان محددة في الثلاثي', 'إعراب واحد ثابت', 'حكم الحروف'], a: 0 },
+        { q: 'العلامات الفرعية تظهر في:', o: ['الأسماء الخمسة والمثنى وجمع المذكر', 'المبنيات فقط', 'الضمائر'], a: 0 },
+        { q: 'جزم المضارع في جواب الطلب يشترط:', o: ['سبق الطلب وأن يكون المترتب محبوباً', 'النفي', 'وجود حرف عطف'], a: 0 },
+        { q: 'اقتران جواب الشرط بالفاء له:', o: ['مواضع محفوظة', 'حكم عشوائي', 'منع في الجملة الاسمية'], a: 0 },
+        { q: 'يمثل الشيخ العز بن عبد السلام في القصة:', o: ['المرجعية الشرعية والوطنية', 'تثبيط الصفوف', 'المصلحة الفردية'], a: 0 },
+        { q: 'أخطر ما يهدد الأمة في «وإسلاماه»:', o: ['الانقسام الداخلي', 'كثرة التدريب', 'تأمين الحدود'], a: 0 },
+        { q: 'الإيجاز بالحذف يظهر في:', o: ['حذف المبتدأ أو الخبر أو الفعل حسب السياق', 'تكرار الصفة', 'إضافة التوكيد'], a: 0 },
+        { q: 'تحديد المحل الإعراضي للجمل يعتمد على:', o: ['ما قبلها وطبيعة الجملة', 'طول الجملة فقط', 'عدد الكلمات'], a: 0 },
+        { q: 'تقيس النصوص المتحررة في المقام الأول:', o: ['أثر العاطفة في الألفاظ والصور', 'عدد السطور', 'لون الخط'], a: 0 }
+      ],
+      physics: [
+        { q: 'وحدة قياس التردد في النظام الدولي هي:', o: ['الهرتز', 'الجول', 'النيوتن'], a: 0 },
+        { q: 'الزمن الدوري هو:', o: ['زمن إتمام اهتزازة كاملة', 'عدد الموجات في الثانية', 'أقصى إزاحة'], a: 0 },
+        { q: 'زاوية السقوط تساوي زاوية الانعكاس في:', o: ['الانعكاس المنتظم', 'الانكسار فقط', 'التشتت'], a: 0 },
+        { q: 'الموجة الطولية تهتز فيها جزيئات الوسط:', o: ['في اتجاه انتشار الموجة نفسه', 'عمودياً على الانتشار', 'بلا اهتزاز'], a: 0 },
+        { q: 'معامل الانكسار المطلق لوسط يكون غالباً:', o: ['أكبر من أو يساوي الواحد', 'أقل من الصفر', 'سالباً دائماً'], a: 0 },
+        { q: 'العلاقة بين السرعة والتردد والطول الموجي:', o: ['v = f × λ', 'v = f / λ', 'v = λ / f'], a: 0 },
+        { q: 'الموجة المستعرضة تتكون من:', o: ['قمم وقيعان', 'تضاغطات وتخلخلات فقط', 'نبضة واحدة'], a: 0 },
+        { q: 'عند انتقال موجة بين وسطين يثبت غالباً:', o: ['التردد', 'الطول الموجي', 'السرعة'], a: 0 },
+        { q: 'الطول الموجي للموجة المستعرضة هو المسافة بين:', o: ['قمتين متتاليتين', 'قمة وقاع', 'نقطتين متعاكستين'], a: 0 },
+        { q: 'ينكسر الشعاع الضوئي عند انتقاله مائلاً بين وسطين بسبب:', o: ['اختلاف سرعة الضوء في الوسطين', 'تغير لون المصدر', 'زيادة المسافة'], a: 0 },
+        { q: 'الانعكاس الكلي الداخلي يتطلب الانتقال من وسط:', o: ['أكبر كثافة ضوئية إلى أقل', 'أقل كثافة إلى أكبر', 'فراغ إلى فراغ'], a: 0 },
+        { q: 'الزاوية الحرجة هي زاوية سقوط تقابل زاوية انكسار:', o: ['90 درجة', '0 درجة', '45 درجة'], a: 0 },
+        { q: 'تحدث الظاهرة السرابية نتيجة:', o: ['انكسار وانعكاس كلي في طبقات الهواء', 'التداخل البناء فقط', 'الحيود'], a: 0 },
+        { q: 'في المنشور الثلاثي، يعتمد مقدار الانحراف على:', o: ['زاوية الرأس ومعامل الانكسار وزاوية السقوط', 'لون غلاف الكتاب', 'كتلة المنشور'], a: 0 },
+        { q: 'شرط حدوث التداخل المستديم في الضوء:', o: ['أن يكون المصدران مترابطين', 'اختلاف التردد جداً', 'تباعد الشاشات'], a: 0 },
+        { q: 'في تجربة الشق المزدوج ليونج، تزداد المسافة بين الهدب بـ:', o: ['زيادة الطول الموجي أو تقليل المسافة بين الشقين', 'تقليل الطول الموجي', 'زيادة المسافة بين الشقين'], a: 0 },
+        { q: 'يظهر حيود الضوء بوضوح عندما تكون الفتحة:', o: ['مقاربة للطول الموجي للضوء', 'أكبر بكثير من الطول الموجي', 'مغلقة تماماً'], a: 0 },
+        { q: 'إذا تضاعف التردد في نفس الوسط فإن الطول الموجي:', o: ['يقل إلى النصف', 'يتضاعف', 'يبقى ثابتاً'], a: 0 },
+        { q: 'الألياف الضوئية تعتمد في عملها على:', o: ['الانعكاس الكلي الداخلي', 'التشتت الحراري', 'الامتصاص'], a: 0 },
+        { q: 'فرق المسار للتداخل البناء يساوي:', o: ['عدداً صحيحاً من الأطوال الموجية', 'نصف طول موجي', 'ربع طول موجي'], a: 0 }
+      ],
+      chemistry: [
+        { q: 'أعلى العناصر سالبية كهربائية هو:', o: ['الفلور', 'الصوديوم', 'البوتاسيوم'], a: 0 },
+        { q: 'الرابطة الهيدروجينية تظهر بوضوح في:', o: ['الماء', 'الميثان', 'الكلور'], a: 0 },
+        { q: 'عدد الكم الرئيسي يحدد:', o: ['مستوى الطاقة الرئيسي', 'اتجاه الدوران', 'شكل الأوربيتال'], a: 0 },
+        { q: 'تُسمى العناصر التي تملأ مستوياتها الفرعية d:', o: ['العناصر الانتقالية', 'الغازات النبيلة', 'الهالوجينات'], a: 0 },
+        { q: 'في الجدول الدوري، يميل نصف القطر للدورة إلى:', o: ['النقصان من اليسار لليمين', 'الزيادة المستمرة', 'الثبات التام'], a: 0 },
+        { q: 'الرابطة التساهمية التناسقية تعتمد على:', o: ['زوج إلكترونات من ذرة مانحة', 'تجاذب أيوني مباشر', 'فقد إلكترونين'], a: 0 },
+        { q: 'التهجين sp3 ينتج عنه شكل فراغي:', o: ['رباعي الأوجه', 'خطي', 'مستوٍ مثلثي'], a: 0 },
+        { q: 'جهد التأين الأول يعبّر عن الطاقة اللازمة لـ:', o: ['فصل إلكترون من ذرة غازية مفردة', 'إضافة بروتون', 'تكوين ملح'], a: 0 },
+        { q: 'الميل الإلكتروني يزداد غالباً عبر الدورة بسبب:', o: ['زيادة الشحنة الفعالة للنواة', 'زيادة عدد المستويات', 'نقص العدد الذري'], a: 0 },
+        { q: 'الفرق الكبير في السالبية الكهربية يغلّب الطابع:', o: ['الأيوني', 'التساهمي النقي', 'الفلزي'], a: 0 },
+        { q: 'تحديد الشكل الفراغي للجزيء يعتمد على:', o: ['أزواج الارتباط والحرة حول الذرة المركزية', 'لون المحلول', 'كتلة المول'], a: 0 },
+        { q: 'مبدأ البناء التصاعدي ينص على ملء:', o: ['المستويات الأقل طاقة أولاً', 'المستويات الأعلى طاقة أولاً', 'الإلكترونات فرادى في ذرات مختلفة'], a: 0 },
+        { q: 'قاعدة هوند تنص على أن الإلكترونات تشغل الأوربيتالات:', o: ['فرادى أولاً قبل الازدواج', 'مزدوجة دائماً', 'في مستوى واحد فقط'], a: 0 },
+        { q: 'عدد الكم المغناطيسي يحدد:', o: ['اتجاه الأوربيتال في الفراغ', 'عدد الإلكترونات الكلي', 'كتلة النواة'], a: 0 },
+        { q: 'عدد الكم المغزلي يأخذ القيمتين:', o: ['+1/2 و -1/2', '0 و 1', '1 و 2'], a: 0 },
+        { q: 'تزداد الخاصية الفلزية في المجموعة الواحدة:', o: ['بالنزول لأسفل', 'بالصعود لأعلى', 'لا تتغير'], a: 0 },
+        { q: 'أكاسيد اللافلزات تميل إلى أن تكون:', o: ['حامضية غالباً', 'قاعدية قوية', 'متعادلة دائماً'], a: 0 },
+        { q: 'في جزيء النشادر NH3 يوجد على الذرة المركزية:', o: ['زوج حر وثلاثة أزواج ارتباط', 'أربعة أزواج ارتباط فقط', 'زوجان حران'], a: 0 },
+        { q: 'أعلى عناصر الجدول الدوري جهد تأين أول:', o: ['الهيليوم', 'الليثيوم', 'السيزيوم'], a: 0 },
+        { q: 'نصف القطر الأيوني للأيون السالب مقارنة بذرته:', o: ['أكبر من نصف قطر الذرة', 'أصغر دائماً', 'مساوٍ له'], a: 0 }
+      ],
+      math: [
+        { q: 'نهاية الدالة عند نقطة تعني:', o: ['القيمة التي تقترب منها الدالة', 'قيمة المشتقة دائماً', 'نقطة التقاطع مع الصادات'], a: 0 },
+        { q: 'في حساب المثلثات، قانون الجيب يربط الضلع بـ:', o: ['جيب الزاوية المقابلة له', 'مربع الضلع الآخر', 'محيط المثلث'], a: 0 },
+        { q: 'التعويض المباشر في النهاية يُجرى أولاً عندما:', o: ['تكون الدالة معرّفة عند النقطة', 'يكون المقام صفراً دائماً', 'توجد جذور سالبة'], a: 0 },
+        { q: 'في المتتابعات، الفرق الثابت يميّز:', o: ['المتتابعة الحسابية', 'الدالة الكسرية', 'النهاية اللانهائية'], a: 0 },
+        { q: 'مجال الدالة الجذرية الزوجية √(س - 2) هو:', o: ['[2 ، ∞[', ']-∞ ، 2[', 'ح كلها'], a: 0 },
+        { q: 'الضرب في المرافق يُستخدم لإزالة:', o: ['عدم التعيين الجذري', 'المتغيرات كلها', 'الإشارة السالبة'], a: 0 },
+        { q: 'شرط اتصال دالة عند نقطة يشمل:', o: ['وجود النهاية وتساويها لقيمة الدالة', 'أن تكون خطية فقط', 'أن تكون زوجية'], a: 0 },
+        { q: 'قاعدة جيب التمام تُستخدم لإيجاد ضلع مجهول عند معرفة:', o: ['ضلعين والزاوية المحصورة', 'زاويتين فقط', 'المحيط فقط'], a: 0 },
+        { q: 'في النهايات عند اللانهاية، نقسم غالباً على:', o: ['أعلى قوة للمتغير في المقام', 'أصغر ثابت', 'معامل السين'], a: 0 },
+        { q: 'تحليل البسط والمقام في النهايات يهدف إلى:', o: ['اختصار العامل الصفري المشترك', 'إضافة حد ثابت', 'تغيير إشارة المتباينة'], a: 0 },
+        { q: 'عدم وجود نهاية عند نقطة يحدث إذا:', o: ['اختلفت النهاية اليمنى عن اليسرى', 'كانت الدالة موجبة', 'كان الأس زوجياً'], a: 0 },
+        { q: 'لوغاريتم 1 لأي أساس موجب يساوي:', o: ['0', '1', 'الأساس نفسه'], a: 0 },
+        { q: 'لوغاريتم (أ × ب) يساوي:', o: ['لو أ + لو ب', 'لو أ × لو ب', 'لو أ - لو ب'], a: 0 },
+        { q: 'الدالة الزوجية متماثلة حول:', o: ['محور الصادات', 'نقطة الأصل', 'محور السينات فقط'], a: 0 },
+        { q: 'الدالة الفردية متماثلة حول:', o: ['نقطة الأصل', 'محور الصادات', 'الربع الأول فقط'], a: 0 },
+        { q: 'نهاية (جا أ س) / (ب س) عندما س → 0 تساوي:', o: ['أ / ب', 'ب / أ', 'صفر دائماً'], a: 0 },
+        { q: 'في المثلث أ ب ج، إذا كان أ شرطة / جا أ = 2 نق فإن:', o: ['نق هو نصف قطر الدائرة الخارجة', 'نق هو المحيط', 'الزاوية قائمة دائماً'], a: 0 },
+        { q: 'الأساس في الدالة الأسية يجب أن يكون:', o: ['موجباً ولا يساوي 1', 'سالباً دائماً', 'صفراً'], a: 0 },
+        { q: 'المتتابعة الهندسية تتميز بـ:', o: ['ثبوت النسبة بين كل حد والسابق له', 'ثبوت الفرق', 'تساوي الحدود كلها'], a: 0 },
+        { q: 'مجموع المتتابعة الهندسية اللانهائية موجود إذا كان:', o: ['|ر| < 1', 'ر > 1', 'ر = 1'], a: 0 }
+      ],
+      history: [
+        { q: 'تُعد شبه الجزيرة العربية قبل الإسلام مهداً لـ:', o: ['قبائل متفرقة وأسواق أدبية وتجارية', 'إمبراطورية موحدة دائمة', 'حكم مركزي واحد'], a: 0 },
+        { q: 'ركّزت صحيفة المدينة بعد الهجرة على:', o: ['تنظيم التعايش والدفاع المشترك', 'إلغاء التجارة', 'العزلة'], a: 0 },
+        { q: 'من أبرز أسس بناء الدولة الإسلامية:', o: ['بناء المسجد والمؤاخاة والنظام الدفاعي', 'تجاهل الإدارة', 'إلغاء الشورى'], a: 0 },
+        { q: 'نشأ نظام الدواوين لتنظيم:', o: ['السجلات المالية والإدارية والعسكرية', 'الرحلات الترفيهية', 'الأسعار فقط'], a: 0 },
+        { q: 'كان صلح الحديبية مكسباً سياسياً لأنه:', o: ['أقرّ بكيان الدولة وفتح مجال الدعوة', 'أنهى الوجود الإسلامي', 'منع التحالفات'], a: 0 },
+        { q: 'اتسمت الفتوحات في عهد الخلفاء الراشدين بـ:', o: ['التنظيم العسكري وحماية المدنيين', 'تدمير المدن', 'فرض العزلة'], a: 0 },
+        { q: 'تأمين الحدود الشمالية في عصر الراشدين هدف إلى:', o: ['منع الهجمات المضادة وتأمين الولايات', 'تقليص المساحة', 'إيقاف الملاحة'], a: 0 },
+        { q: 'الاعتماد على الشورى في اختيار الولاة يعكس:', o: ['المسؤولية الإدارية والرقابة', 'الاستبداد', 'غياب القانون'], a: 0 },
+        { q: 'تُقاس قوة الدولة في المصادر التاريخية بـ:', o: ['تماسك الجبهة الداخلية وعدالة الإدارة', 'طول الخطابات فقط', 'كثرة الشعارات'], a: 0 },
+        { q: 'ربط الأحداث بالنتائج في سؤال التاريخ يعتمد على:', o: ['السبب والأثر لا الحفظ المنفصل', 'حفظ الأرقام فقط', 'تجاهل الجغرافيا'], a: 0 },
+        { q: 'سوق عكاظ لم يكن سوقاً تجارياً فقط بل كان:', o: ['منبراً للشعر والخطابة والتحالفات', 'ثكنة عسكرية', 'ميناء بحرياً'], a: 0 },
+        { q: 'إرسال البعثات التعليمية بعد فتح مكة هدف إلى:', o: ['ترسيخ القيم ونشر الفقه', 'جمع الجزية فقط', 'إخلاء المدن'], a: 0 },
+        { q: 'تأسيس نظام الحسبة ارتبط بـ:', o: ['مراقبة الأسواق والآداب العامة', 'إدارة السفن', 'صناعة السلاح'], a: 0 },
+        { q: 'تدوين القرآن في مصحف واحد في عهد عثمان حقق:', o: ['وحدة القراءة وحفظ النص', 'تغيير الترتيب', 'إلغاء التفاسير'], a: 0 },
+        { q: 'إنشاء الأسطول البحري الإسلامي كان ضرورياً لـ:', o: ['حماية السواحل ومواجهة الهجمات البحرية', 'تقليل التجارة', 'عزل الجزر'], a: 0 },
+        { q: 'المقارنة بين سياسة الولاة في العصر الراشدي تكشف:', o: ['المحاسبة الصارمة وتقديم المصلحة العامة', 'الولاء القبلي المطلق', 'غياب الرقابة'], a: 0 },
+        { q: 'نقل مقر الخلافة في عهد علي بن أبي طالب كان له بُعد:', o: ['إداري واستراتيجي لمتابعة الأقاليم', 'اقتصادي فقط', 'موسمي'], a: 0 },
+        { q: 'أهمية الخراج في بيت المال أنه:', o: ['مورد مالي منتظم مرتبط بالأرض والإنتاج', 'ضريبة على السفر', 'هبة مؤقتة'], a: 0 },
+        { q: 'الوفاء بالعهود في العلاقات الخارجية يعكس:', o: ['ثبات السياسة ومصداقية الدولة', 'التردد', 'ضعف القرار'], a: 0 },
+        { q: 'نقد الروايات التاريخية يتطلب:', o: ['التحقق من السند والسياق والمصالح', 'قبول كل خبر دون تمحيص', 'استبعاد الوثائق'], a: 0 }
+      ],
+      english: [
+        { q: 'A synonym for "reliable" is:', o: ['dependable', 'careless', 'reluctant'], a: 0 },
+        { q: 'Which tense describes a completed past action with no present link?', o: ['Past simple', 'Present continuous', 'Future perfect'], a: 0 },
+        { q: 'Choose the correct collocation:', o: ['make progress', 'do progress', 'take progress'], a: 0 },
+        { q: 'Passive of "They built the bridge" is:', o: ['The bridge was built', 'The bridge is built', 'The bridge has built'], a: 0 },
+        { q: 'A prefix meaning "again" is:', o: ['re-', 'un-', 'mis-'], a: 0 },
+        { q: '"Hardly had he arrived..." requires:', o: ['inversion with auxiliary', 'no verb change', 'future tense'], a: 0 },
+        { q: 'In reported speech, "will" usually shifts to:', o: ['would', 'shall', 'must'], a: 0 },
+        { q: '"Despite" is followed by:', o: ['a noun or gerund', 'a full clause only', 'a question mark'], a: 0 },
+        { q: 'Conditional type 3 expresses:', o: ['an unreal past result', 'a general truth', 'a future plan'], a: 0 },
+        { q: 'Context clues help you:', o: ['deduce unfamiliar vocabulary', 'ignore the paragraph', 'skip transitions'], a: 0 },
+        { q: '"Mustn\'t" in rules expresses:', o: ['strict prohibition', 'optional advice', 'past ability'], a: 0 },
+        { q: '"Don\'t have to" means:', o: ['lack of obligation', 'strong ban', 'certainty'], a: 0 },
+        { q: 'Which linker shows contrast?', o: ['although', 'therefore', 'moreover'], a: 0 },
+        { q: 'The comparative form of "far" (distance) is:', o: ['farther', 'more far', 'farthest'], a: 0 },
+        { q: 'Future continuous describes:', o: ['an action in progress at a future time', 'a completed habit', 'a past regret'], a: 0 },
+        { q: 'Future perfect expresses:', o: ['an action completed before a future point', 'a current mood', 'a direct command'], a: 0 },
+        { q: 'A "conclusion" paragraph should:', o: ['summarize main points without new claims', 'introduce random facts', 'repeat questions only'], a: 0 },
+        { q: '"So + adjective + that" is used for:', o: ['emphasis and result', 'time order', 'possession'], a: 0 },
+        { q: 'In formal emails, avoid:', o: ['contractions and slang', 'clear subject lines', 'polite closings'], a: 0 },
+        { q: 'Scanning a text means looking for:', o: ['specific facts, names, or numbers', 'deep poetic meter', 'author biography'], a: 0 }
+      ],
+      religion: [
+        { q: 'الأمانة في العمل والعبادة تعني:', o: ['أداء الحقوق بإتقان دون نقصان', 'الانتقاء حسب المصلحة', 'التأجيل الدائم'], a: 0 },
+        { q: 'الصدق في القول والفعل يرتبط بـ:', o: ['بناء الثقة واستقرار العلاقات', 'المجاملة الكاذبة', 'المراوغة'], a: 0 },
+        { q: 'الوسطية في السلوك تعني:', o: ['الاعتدال بلا إفراط ولا تفريط', 'الجمود', 'التساهل في الواجبات'], a: 0 },
+        { q: 'التكافل الاجتماعي يظهر في:', o: ['مساندة المحتاجين وقضاء الحوائج', 'الانعزال', 'الاحتكار'], a: 0 },
+        { q: 'الوفاء بالعهد يُعد من:', o: ['علامات الصدق والمسؤولية', 'الأمور الثانوية', 'التعنت'], a: 0 },
+        { q: 'من مقاصد الأمر بالمعروف والنهي عن المنكر:', o: ['إصلاح المجتمع بالحكمة والموعظة', 'التشهير بالناس', 'الخصومة'], a: 0 },
+        { q: 'الإحسان في العمل يقتضي:', o: ['مراقبة الله وإتقان التفاصيل', 'السرعة دون جودة', 'الاعتماد على المظاهر'], a: 0 },
+        { q: 'آداب الحوار والاختلاف تقتضي:', o: ['الاحترام والرد بالحجة', 'مقاطعة المخالف', 'الشخصنة'], a: 0 },
+        { q: 'الخشوع يرتبط بـ:', o: ['حضور القلب وتدبر المعنى', 'الشكليات فقط', 'العجلة'], a: 0 },
+        { q: 'تطبيق القيم في الامتحان يظهر في:', o: ['اختيار السلوك الأقرب للمقصد الشرعي', 'حفظ العنوان فقط', 'استبعاد السياق'], a: 0 },
+        { q: 'صلة الرحم تعزز:', o: ['الترابط الأسري والمجتمعي', 'القطيعة', 'التنافس الضار'], a: 0 },
+        { q: 'الحياء في المفهوم الشرعي يدفع إلى:', o: ['الالتزام بالخلق وحسن المعاملة', 'الكسل', 'الصمت عن الحق'], a: 0 },
+        { q: 'الإيثار يعني:', o: ['تقديم مصلحة الغير مع الحاجة', 'الأنانية', 'تضييع الحقوق'], a: 0 },
+        { q: 'العدل في الحكم يقتضي:', o: ['التجرد عن الهوى والقرابة', 'المحاباة', 'التأجيل'], a: 0 },
+        { q: 'التوكل الصحيح يجمع بين:', o: ['الأخذ بالأسباب والاعتماد على الله', 'ترك العمل', 'القلق الدائم'], a: 0 },
+        { q: 'الفرق بين الرضا والتواكل أن الرضا:', o: ['سكينة بعد بذل الجهد لا تعطيل له', 'ترك السعي', 'إنكار الأسباب'], a: 0 },
+        { q: 'حفظ اللسان من الغيبة يحمي:', o: ['كرامة الناس وسلامة المجتمع', 'حرية التعبير المشروعة', 'النصيحة'], a: 0 },
+        { q: 'من ثمرات التوبة الصادقة:', o: ['الإصلاح العملي ورد الحقوق', 'الندم بلا تغيير', 'اليأس'], a: 0 },
+        { q: 'الرفق بالحيوان والبيئة يعكس:', o: ['شمولية الرحمة في التشريع', 'أولوية المظاهر', 'الإهمال'], a: 0 },
+        { q: 'مراعاة فقه الأولويات تعني:', o: ['تقديم الأهم والمؤثر على الثانوي', 'خلط الواجبات', 'تأجيل الفروض'], a: 0 }
+      ],
+      national: [
+        { q: 'الدستور يمثل:', o: ['الوثيقة القانونية الأسمى المنظمة للدولة', 'لائحة داخلية مؤقتة', 'رأياً فردياً'], a: 0 },
+        { q: 'المواطنة الفاعلة تجمع بين:', o: ['الحقوق والواجبات والمشاركة المسؤولة', 'المطالب فقط', 'اللامبالاة'], a: 0 },
+        { q: 'الفصل بين السلطات يهدف إلى:', o: ['التوازن والرقابة ومنع الاستبداد', 'تعطيل الخدمات', 'إلغاء القضاء'], a: 0 },
+        { q: 'سيادة القانون تعني:', o: ['خضوع الجميع للقانون دون استثناء', 'تطبيق القانون على فئة فقط', 'تفسيره حسب الهوى'], a: 0 },
+        { q: 'حماية المال العام واجب:', o: ['وطني وقانوني على الجميع', 'اختياري', 'مؤقت'], a: 0 },
+        { q: 'المشاركة الانتخابية الواعية تعتمد على:', o: ['معرفة البرامج والاختيار المسؤول', 'التصويت العشوائي', 'المقاطعة الدائمة'], a: 0 },
+        { q: 'العمل التطوعي يعزّز:', o: ['التماسك المجتمعي والخدمة العامة', 'الفرقة', 'الاعتمادية'], a: 0 },
+        { q: 'احترام التنوع داخل المجتمع يدعم:', o: ['الاستقرار والوحدة الوطنية', 'الانقسام', 'الإقصاء'], a: 0 },
+        { q: 'الشفافية والمحاسبة ترتبطان بـ:', o: ['جودة الإدارة العامة', 'إخفاء المعلومات', 'تأخير القرار'], a: 0 },
+        { q: 'الوعي الإعلامي يساعد المواطن على:', o: ['التحقق من الأخبار ورفض الشائعات', 'نشر أي منشور', 'تجاهل المصادر'], a: 0 },
+        { q: 'استقلال القضاء يضمن:', o: ['العدالة وحماية الحقوق والحريات', 'تأخير التقاضي', 'تغليب المصلحة'], a: 0 },
+        { q: 'اللامركزية الإدارية تهدف إلى:', o: ['تحسين الخدمات وتلبية احتياجات المحافظات', 'إلغاء الميزانية', 'تضارب القوانين'], a: 0 },
+        { q: 'حرية الرأي المسؤولة تقف عند:', o: ['عدم التعدي على حقوق الآخرين والقانون', 'إطلاق الشائعات', 'التحريض'], a: 0 },
+        { q: 'المجتمع المدني يقوم بدور:', o: ['تنموي ورقابي مكمل للدولة', 'تشريعي بديل', 'عسكري'], a: 0 },
+        { q: 'تكافؤ الفرص يعني:', o: ['المساواة في الوصول للتعليم والعمل وفق الكفاءة', 'تفضيل فئة بعينها', 'إلغاء المنافسة'], a: 0 },
+        { q: 'التنمية المستدامة في السياسة الوطنية توازن بين:', o: ['النمو الاقتصادي وحماية البيئة والأجيال', 'الاستنزاف السريع', 'تجميد الاستثمار'], a: 0 },
+        { q: 'الحوار المجتمعي يسهم في:', o: ['صياغة سياسات أكثر واقعية وقبولاً', 'تعطيل القرار', 'زيادة الاستقطاب'], a: 0 },
+        { q: 'حماية التراث الثقافي تعبّر عن:', o: ['صون الهوية الوطنية والذاكرة التاريخية', 'رفض التحديث', 'الانعزال'], a: 0 },
+        { q: 'المسؤولية الرقمية للمواطن تشمل:', o: ['أمن البيانات واحترام الملكية الفكرية', 'إهمال الخصوصية', 'نسخ المحتوى دون إذن'], a: 0 },
+        { q: 'الانتماء الحقيقي يظهر في:', o: ['الإتقان في العمل والالتزام بالقانون', 'الشعارات فقط', 'تجاهل الواجب'], a: 0 }
+      ],
+      second_lang: [
+        { q: 'Greetings in a formal context usually use:', o: ['polite standard expressions', 'slang abbreviations', 'no punctuation'], a: 0 },
+        { q: 'A daily routine sentence uses:', o: ['present simple', 'past continuous', 'imperative only'], a: 0 },
+        { q: 'Time expressions help identify:', o: ['the correct verb tense', 'the author name', 'the country code'], a: 0 },
+        { q: 'Reading comprehension starts with:', o: ['identifying the main topic and keywords', 'guessing without reading', 'ignoring connectors'], a: 0 },
+        { q: 'Linking words like "and / but / because" show:', o: ['logical relationships between clauses', 'decoration only', 'spelling rules'], a: 0 },
+        { q: 'Articles before nouns depend on:', o: ['gender, number, and definiteness', 'font size', 'page number'], a: 0 },
+        { q: 'Negation in simple statements requires:', o: ['proper auxiliary or negative particle', 'removing the verb', 'adding a question mark'], a: 0 },
+        { q: 'Adjectives usually agree with:', o: ['the noun they describe when applicable', 'the verb tense', 'the title'], a: 0 },
+        { q: 'Polite requests often use:', o: ['modal or conditional phrasing', 'commands only', 'silence'], a: 0 },
+        { q: 'Short writing tasks require:', o: ['clear relevant sentences within prompt limits', 'copying unrelated lists', 'missing verbs'], a: 0 },
+        { q: 'Question words like "where / when / why" ask for:', o: ['place, time, and reason', 'color only', 'punctuation'], a: 0 },
+        { q: 'Pluralizing nouns correctly requires checking:', o: ['spelling rules and irregular forms', 'font weight', 'page margins'], a: 0 },
+        { q: 'Possessive determiners indicate:', o: ['ownership or relationship', 'past negation', 'weather'], a: 0 },
+        { q: 'Prepositions of place help describe:', o: ['location and direction', 'verb endings', 'synonyms'], a: 0 },
+        { q: 'Imperative sentences are commonly used for:', o: ['instructions and directions', 'past regrets', 'hypotheses'], a: 0 },
+        { q: 'In dialogue questions, matching tense helps:', o: ['give an accurate direct answer', 'change the topic', 'omit pronouns'], a: 0 },
+        { q: 'Synonyms in multiple-choice tests require:', o: ['matching meaning within the sentence context', 'picking the longest word', 'ignoring tone'], a: 0 },
+        { q: 'Sequencers like "first / then / finally" organize:', o: ['chronological steps in a process', 'titles only', 'footnotes'], a: 0 },
+        { q: 'Proofreading a short paragraph catches:', o: ['agreement, spelling, and punctuation slips', 'missing chapters', 'audio issues'], a: 0 },
+        { q: 'True/False statements based on a passage need:', o: ['direct textual evidence rather than assumptions', 'personal opinion', 'guessing'], a: 0 }
+      ]
+    };
+
+    const STORAGE_KEY = 'hoda_9subj_unique20_v1';
+    const THEME_KEY = 'hoda_9subj_theme_v1';
+    let progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    let activeSubject = null;
+
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let confettiPieces = [];
+    let confettiTimer = null;
+
+    function playCheerSound() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.08, ctx.currentTime + i * 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.09 + 0.25);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.09);
+          osc.stop(ctx.currentTime + i * 0.09 + 0.26);
+        });
+      } catch (_) {}
+    }
+
+    function launchConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+      confettiCanvas.style.display = 'block';
+      const colors = ['#38bdf8', '#4ade80', '#fbbf24', '#fb7185', '#a78bfa'];
+      confettiPieces = Array.from({ length: 130 }, () => ({
+        x: Math.random() * confettiCanvas.width,
+        y: -20 - Math.random() * 200,
+        w: 6 + Math.random() * 7,
+        h: 10 + Math.random() * 10,
+        vx: (Math.random() - 0.5) * 4,
+        vy: 2.5 + Math.random() * 4.5,
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.25,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+      clearTimeout(confettiTimer);
+      const start = performance.now();
+      function frame(now) {
+        cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        confettiPieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vr;
+          cCtx.save();
+          cCtx.translate(p.x, p.y);
+          cCtx.rotate(p.rot);
+          cCtx.fillStyle = p.color;
+          cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          cCtx.restore();
+        });
+        if (now - start < 3200) {
+          requestAnimationFrame(frame);
+        } else {
+          confettiCanvas.style.display = 'none';
+        }
+      }
+      requestAnimationFrame(frame);
+      playCheerSound();
+    }
+
+    function saveProgress() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    }
+
+    function applyTheme() {
+      const t = localStorage.getItem(THEME_KEY) || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+      document.getElementById('themeBtn').textContent = t === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي';
+    }
+
+    document.getElementById('themeBtn').onclick = () => {
+      const cur = localStorage.getItem(THEME_KEY) || 'dark';
+      localStorage.setItem(THEME_KEY, cur === 'dark' ? 'light' : 'dark');
+      applyTheme();
+    };
+
+    document.getElementById('resetAllBtn').onclick = () => {
+      progress = {};
+      saveProgress();
+      renderAll();
+    };
+
+    function getQuestionEntries(subId) {
+      const subMap = progress[subId] || {};
+      return Object.entries(subMap).filter(([k, v]) => k !== '_celebrated' && v && typeof v === 'object');
+    }
+
+    function getTierCounts(subId) {
+      const subMap = progress[subId] || {};
+      const tiers = [0, 0, 0, 0];
+      for (let i = 0; i < 20; i++) {
+        if (subMap[i] && subMap[i].isRight) {
+          tiers[Math.floor(i / 5)]++;
+        }
+      }
+      return tiers;
+    }
+
+    function getSolvedCount(subId) {
+      return getQuestionEntries(subId).length;
+    }
+
+    function getScoreCount(subId) {
+      return getQuestionEntries(subId).filter(([, v]) => v.isRight).length;
+    }
+
+    function renderStats() {
+      const totalSubjects = SUBJECT_META.length;
+      const coreCount = SUBJECT_META.filter(s => s.group === 'core').length;
+      const nonCoreCount = totalSubjects - coreCount;
+      const totalQuestions = totalSubjects * 20;
+      let totalSolved = 0;
+      let totalScore = 0;
+      SUBJECT_META.forEach(s => {
+        totalSolved += getSolvedCount(s.id);
+        totalScore += getScoreCount(s.id);
+      });
+      const pct = Math.round((totalScore / totalQuestions) * 100);
+
+      document.getElementById('headerSubtitle').textContent =
+        `الترم الأول 2026/2027 • ${coreCount} مواد أساسية + ${nonCoreCount} مواد غير مضافة × 20 سؤال مختلف (${totalQuestions} سؤالاً)`;
+
+      document.getElementById('statsGrid').innerHTML = `
+        <div class="stat-card"><div><div class="stat-label">إجمالي المواد</div><div class="stat-val">${totalSubjects}</div></div><div class="stat-ico">📚</div></div>
+        <div class="stat-card"><div><div class="stat-label">إجمالي الأسئلة</div><div class="stat-val">${totalQuestions}</div></div><div class="stat-ico">🎯</div></div>
+        <div class="stat-card"><div><div class="stat-label">الأسئلة المحلولة</div><div class="stat-val">${totalSolved} / ${totalQuestions}</div></div><div class="stat-ico">✍️</div></div>
+        <div class="stat-card"><div><div class="stat-label">الدرجة الكلية / الإتقان</div><div class="stat-val">${totalScore} (${pct}%)</div></div><div class="stat-ico">🏆</div></div>
+      `;
+    }
+
+    function cardHTML(s) {
+      const labels = ['خفيفة', 'متوسطة', 'قوية', 'أوائل'];
+      const solved = getSolvedCount(s.id);
+      const score = getScoreCount(s.id);
+      const tiers = getTierCounts(s.id);
+      return `
+        <article class="subj-card">
+          <div class="subj-top">
+            <div class="subj-ico">${s.icon}</div>
+            <div>
+              <h3 class="subj-name">${s.name}</h3>
+              <p class="subj-desc">${s.desc}</p>
+            </div>
+          </div>
+          <div class="subj-meta">
+            <span>تم حل: ${solved} / 20</span>
+            <span>الدرجة: ${score} / 20</span>
+          </div>
+          <div class="tiers">
+            ${labels.map((lbl, idx) => `<div class="tier"><span>${lbl}</span>${tiers[idx]} / 5</div>`).join('')}
+          </div>
+          <button class="start-btn" type="button" onclick="openSubject('${s.id}')">ابدأ الاختبار</button>
+        </article>
+      `;
+    }
+
+    function renderSubjects() {
+      document.getElementById('coreGrid').innerHTML =
+        SUBJECT_META.filter(s => s.group === 'core').map(cardHTML).join('');
+      document.getElementById('nonCoreGrid').innerHTML =
+        SUBJECT_META.filter(s => s.group === 'noncore').map(cardHTML).join('');
+    }
+
+    function openSubject(subId) {
+      activeSubject = subId;
+      renderQuiz();
+      document.getElementById('quizPanel').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function closeSubject() {
+      activeSubject = null;
+      document.getElementById('quizPanel').style.display = 'none';
+    }
+
+    function answerQ(subId, qIdx, optIdx) {
+      const item = BANK[subId][qIdx];
+      if (!progress[subId]) progress[subId] = {};
+      progress[subId][qIdx] = {
+        chosen: optIdx,
+        isRight: optIdx === item.a,
+        rightText: item.o[item.a]
+      };
+      saveProgress();
+      renderAll();
+
+      const solvedNow = getSolvedCount(subId);
+      if (solvedNow === 20 && !progress[subId]._celebrated) {
+        progress[subId]._celebrated = true;
+        saveProgress();
+        launchConfetti();
+        renderQuiz();
+      }
+    }
+
+    function renderQuiz() {
+      const panel = document.getElementById('quizPanel');
+      if (!activeSubject) {
+        panel.style.display = 'none';
+        return;
+      }
+      const meta = SUBJECT_META.find(s => s.id === activeSubject);
+      const list = BANK[activeSubject];
+      const map = progress[activeSubject] || {};
+      const solved = getSolvedCount(activeSubject);
+      const score = getScoreCount(activeSubject);
+      panel.style.display = 'block';
+
+      const banner = solved === 20
+        ? `<div class="celebrate-banner">
+             <span>🎉 مبروك! خلّصت ${meta.name} بالكامل — درجتك: ${score} / 20</span>
+             <button class="btn" type="button" onclick="launchConfetti()">زغردة تاني</button>
+           </div>`
+        : '';
+
+      const tierNames = ['خفيفة (1-5)', 'متوسطة (6-10)', 'قوية (11-15)', 'أوائل (16-20)'];
+      panel.innerHTML = `
+        <div class="quiz-head">
+          <div>
+            <h2 style="margin:0;">${meta.icon} ${meta.name}</h2>
+            <div class="subtitle">الدرجة: ${score} / 20 • تم حل: ${solved} / 20</div>
+          </div>
+          <button class="btn" type="button" onclick="closeSubject()">العودة للمواد</button>
+        </div>
+        ${banner}
+        ${list.map((item, idx) => {
+          const state = map[idx];
+          const tier = tierNames[Math.floor(idx / 5)];
+          const fb = state
+            ? (state.isRight
+                ? '<div class="fb ok">صح</div>'
+                : `<div class="fb bad">خطأ — الصح: ${state.rightText}</div>`)
+            : '';
+          return `
+            <div class="q-card">
+              <div class="q-top">
+                <strong>${idx + 1}. ${item.q}</strong>
+                <span class="pill">${tier}</span>
+              </div>
+              <div class="opts">
+                ${item.o.map((opt, oi) => {
+                  let cls = 'opt';
+                  if (state && state.chosen === oi) cls += state.isRight ? ' ok' : ' bad';
+                  return `<button class="${cls}" type="button" onclick="answerQ('${activeSubject}', ${idx}, ${oi})">${opt}</button>`;
+                }).join('')}
+              </div>
+              ${fb}
+            </div>
+          `;
+        }).join('')}
+      `;
+    }
+
+    function renderAll() {
+      renderStats();
+      renderSubjects();
+      renderQuiz();
+    }
+
+    applyTheme();
+    renderAll();
+  </script>
+</body>
+</html>
